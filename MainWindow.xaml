@@ -1,0 +1,81 @@
+﻿<Window x:Class="SimplexMethodWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Табличний симплекс-метод" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель введення -->
+        <StackPanel Grid.Row="0" Background="LightGray" Margin="0,0,0,10">
+            <GroupBox Header="Параметри задачі" Margin="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="5">
+                        <Label Content="Кількість змінних:" Width="150"/>
+                        <TextBox Name="txtVariablesCount" Text="2" Width="60"/>
+                        <Label Content="Кількість обмежень:" Width="150" Margin="20,0,0,0"/>
+                        <TextBox Name="txtConstraintsCount" Text="2" Width="60"/>
+                        <CheckBox Name="chkMaximization" Content="Максимізація" IsChecked="True" Margin="20,0,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                        <Button Name="btnCreateInputs" Content="Створити поля введення" 
+                                Width="200" Height="30" Margin="5" Click="CreateInputs_Click"/>
+                        <Button Name="btnLoadFromFile" Content="Завантажити з файлу" 
+                                Width="200" Height="30" Margin="5" Click="LoadFromFile_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Панель для цільової функції -->
+            <GroupBox Name="grpObjective" Header="Цільова функція" Margin="10" Visibility="Collapsed">
+                <StackPanel Name="pnlObjective" Orientation="Horizontal" Margin="10"/>
+            </GroupBox>
+
+            <!-- Панель для обмежень -->
+            <GroupBox Name="grpConstraints" Header="Обмеження (типу ≤)" Margin="10" Visibility="Collapsed">
+                <StackPanel Name="pnlConstraints" Margin="10"/>
+            </GroupBox>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                <Button Name="btnSolve" Content="Розв'язати" Width="100" Height="35" 
+                        Click="Solve_Click" IsEnabled="False" Margin="5"/>
+                <Button Name="btnClear" Content="Очистити" Width="100" Height="35" 
+                        Click="Clear_Click" Margin="5"/>
+                <Button Name="btnSaveExample" Content="Зберегти приклад" Width="150" Height="35" 
+                        Click="SaveExample_Click" Margin="5"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Панель результатів -->
+        <TabControl Grid.Row="1" Name="tabResults" Visibility="Collapsed">
+            <TabItem Header="Результат">
+                <ScrollViewer>
+                    <StackPanel Name="pnlResults" Margin="10"/>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Симплекс-таблиці">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+                        <Label Content="Оберіть таблицю:"/>
+                        <ComboBox Name="cmbTables" Width="300" SelectionChanged="TableSelection_Changed"/>
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <Grid Name="gridTable" Margin="10"/>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
